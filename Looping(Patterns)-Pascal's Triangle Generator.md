@@ -1,42 +1,55 @@
-## Loops in Python: Palindrome Number Checker
+# 🔺 Looping(Patterns)-Pascal's Triangle Generator in Python
+
+This project demonstrates a simple Python program to generate **Pascal’s Triangle**, where the number of rows is provided by the user.
+
+---
 
 ## 🎯 Aim
-To write a Python program that checks whether a given number is a **palindrome** using loops.
+
+To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user.
+
+---
 
 ## 🧠 Algorithm
-1. Get input from the user and assign it to a variable `num`.
-2. Assign the value of `num` to a temporary variable `temp`.
-3. Initialize a variable `rev` to 0 (used to store the reversed number).
-4. Use a `while` loop to reverse the digits:
-   - While `temp > 0`:
-     - `rev = (10 * rev) + temp % 10`
-     - `temp = temp // 10`
-5. After the loop, compare `rev` with `num`:
-   - If equal, print that the number is a palindrome.
-   - Else, print that it is not a palindrome.
 
-## 🧾 Program
-```
-num = int(input("Enter a number: "))
-temp = num
-rev = 0
+1. Start the program.
+2. Input the number of rows from the user.
+3. Loop from 0 to the number of rows.
+4. For each row:
+   - Print appropriate spaces to shape the triangle.
+   - Compute values using the formula:  
+     \[
+     C(n, k) = \frac{n!}{k!(n-k)!}
+     \]
+5. Print all rows of Pascal’s Triangle.
+6. End the program.
 
-while temp > 0:
-    rev = (10 * rev) + temp % 10
-    temp = temp // 10
+---
 
-if rev == num:
-    print(num, "is a palindrome")
-else:
-    print(num, "is not a palindrome")
+## 🧪 Program
 ```
-## Output
+from math import factorial
+
+n = int(input("Enter the number of rows: "))
+
+for i in range(n):
+    print(" " * (n - i - 1), end="")
+    for j in range(i + 1):
+        c = factorial(i) // (factorial(j) * factorial(i - j))
+        print(c, end=" ")
+    print()
 ```
-Enter a number: 121
-121 is a palindrome
-Enter a number: 123
-123 is not a palindrome
+
+## Sample Output
+```
+Enter the number of rows: 5
+    1 
+   1 1 
+  1 2 1 
+ 1 3 3 1 
+1 4 6 4 1
 ```
 
 ## Result
-The program reversed the digits of the given number using a while loop and compared the reversed number with the original. For the input 121, the reversed number was 121, so it was identified as a palindrome, and the program was executed successfully.
+The program generated Pascal's Triangle for the number of rows entered by the user, computing each value with the formula C(n, k) = n! / (k!(n-k)!). For 5 rows, the triangle was printed in the correct shape, so the program was executed successfully.
+
